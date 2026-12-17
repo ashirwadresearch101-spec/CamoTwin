@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator · CamoTwin</title>
+<meta name="claude:search" content="Colour and brightness contrast of a prey for one predator.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" aria-label="CamoTwin home"><b>Camo<i>Twin</i></b><span>Predator Vision Model</span></a><nav class="nav" aria-label="Main"><a href="index.html">Overview</a><a href="simulator.html" aria-current="page">Simulator</a><a href="compare.html">Compare</a><a href="patterns.html">Patterns</a><a href="evolve.html">Evolve</a><a href="photo.html">Photo view</a><a href="eyes.html">Eyes</a><a href="spectra.html">Spectra</a><a href="methods.html">Methods</a></nav></div></header>
+<main>
+<div class="phead"><div class="wrap"><h1>Simulator</h1><p class="lede">Choose who is looking, what is hiding, where and under what light. Contrast is reported in just-noticeable differences (JND) for colour and brightness, with a range that reflects uncertainty in the eye parameters.</p></div></div>
+<section><div class="wrap">
+<div class="grid">
+<div class="ctl">
+<label for="pred">Predator (receiver)</label><select id="pred"></select>
+<p class="small" id="ref"></p>
+<label for="prey">Prey spectrum</label><select id="prey"></select>
+<label for="bg">Background spectrum</label><select id="bg"></select>
+<label for="ill">Illuminant</label><select id="ill"></select>
+<div class="two"><div><label for="wch">Weber fraction, colour</label><input id="wch" type="number" step="0.01" min="0.01" max="0.5"></div><div><label for="wac">Weber fraction, brightness</label><input id="wac" type="number" step="0.01" min="0.01" max="0.5" value="0.1"></div></div>
+<label for="rule">Detectability rule</label><select id="rule"><option value="max">Either channel: larger of ΔS and ΔL (default)</option><option value="eu">Combined: √(ΔS²+ΔL²)</option><option value="col">Colour only (ΔS)</option><option value="lum">Brightness only (ΔL)</option></select>
+<p class="small">Colour Weber fraction applies to the longest-wavelength receptor; the others scale with receptor abundance. Defaults follow pavo.</p>
+<div class="row"><button class="ghost" id="cpRes">Copy this result</button><span class="small" id="cpResMsg" aria-live="polite"></span></div>
+</div>
+<div>
+<div class="scenes">
+<figure><canvas id="cvH" width="480" height="300"></canvas><figcaption>Human view (CIE 1964 colorimetry, sRGB)</figcaption></figure>
+<figure><canvas id="cvP" width="480" height="300"></canvas><figcaption id="pcap">Predator false colour</figcaption></figure>
+</div>
+<div class="figs">
+<div class="fig"><b id="dS">–</b><span>Colour contrast ΔS (JND)</span></div>
+<div class="fig"><b id="dL">–</b><span>Brightness contrast ΔL (JND)</span></div>
+<div class="fig"><b id="pD">–</b><span>Chance it exceeds 1 JND under parameter uncertainty</span></div>
+</div>
+<p id="verdict"></p>
+<p class="small" id="ci"></p>
+<svg id="spec" role="img" aria-label="Receptor sensitivities with prey and background reflectance"></svg>
+<div class="leg" id="leg"></div>
+</div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><b>CamoTwin</b> v0.4<br>An open predator–prey vision model for terrestrial animals, by Ashirwad Tripathy.</div>
+<div><b>Cite as</b><br>Tripathy, A. (2026). CamoTwin: an open predator–prey vision model, version 0.4.</div>
+<div><b>Built on</b><br>pavo, VPOD, micaToolbox, AcuityView and the datasets listed under <a href="methods.html#data">Methods</a>. Released under GPL-3.0.</div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

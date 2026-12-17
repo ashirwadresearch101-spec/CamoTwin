@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns · CamoTwin</title>
+<meta name="claude:search" content="Prey patterns through predator acuity: PatternDiff, GabRat, detection distance.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" aria-label="CamoTwin home"><b>Camo<i>Twin</i></b><span>Predator Vision Model</span></a><nav class="nav" aria-label="Main"><a href="index.html">Overview</a><a href="simulator.html">Simulator</a><a href="compare.html">Compare</a><a href="patterns.html" aria-current="page">Patterns</a><a href="evolve.html">Evolve</a><a href="photo.html">Photo view</a><a href="eyes.html">Eyes</a><a href="spectra.html">Spectra</a><a href="methods.html">Methods</a></nav></div></header>
+<main>
+<div class="phead"><div class="wrap"><h1>Patterns</h1><p class="lede">Give the prey a two-tone pattern on a two-tone background and view it through each receiver's acuity at a chosen distance. PatternDiff compares pattern energy across spatial scales; GabRat measures how much of the edge energy at the outline runs across it rather than along it (higher values mean more false edges across the outline; in the human trials, higher GabRat meant longer search times).</p></div></div>
+<section id="pat"><div class="wrap"><div class="panel" style="margin-bottom:var(--s3)"><div class="ectl" style="max-width:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<div><label for="pred">Predator</label><select id="pred"></select></div>
+<div><label for="prey">Prey</label><select id="prey"></select></div>
+<div><label for="bg">Background</label><select id="bg"></select></div>
+<div><label for="ill">Light</label><select id="ill"></select></div></div></div>
+
+<div class="grid">
+<div class="ctl">
+<label for="ptype">Prey pattern</label><select id="ptype"><option value="uniform">Uniform</option><option value="spots">Spots</option><option value="stripes">Transverse stripes</option><option value="mottle">Mottle (background-matching)</option><option value="disruptive">Disruptive (patches cross the outline)</option></select>
+<label for="pmark">Marking spectrum</label><select id="pmark"></select>
+<div class="two"><div><label for="pcover">Marking cover (%)</label><input id="pcover" type="number" min="0" max="80"></div><div><label for="pmsize">Marking size (mm)</label><input id="pmsize" type="number" min="0.5" max="20" step="0.5"></div></div>
+<div class="two"><div><label for="plen">Prey length (mm)</label><input id="plen" type="number" min="2" max="300"></div><div><label for="pseed">Pattern seed</label><input id="pseed" type="number"></div></div>
+<label for="pbgB">Second background spectrum</label><select id="pbgB"></select>
+<div class="two"><div><label for="pbcov">Its cover (%)</label><input id="pbcov" type="number" min="0" max="90"></div><div><label for="pgrain">Background grain (mm)</label><input id="pgrain" type="number" min="0.5" max="100" step="0.5"></div></div>
+<label for="pdist">Viewing distance: <span id="pdistV"></span></label><div class="rng"><input id="pdist" type="range" min="0.7" max="3.1" step="0.01"></div>
+<div class="two"><div><label for="acu">Acuity (cycles/degree)</label><input id="acu" type="number" min="0.01" step="0.01"></div><div><label for="pgsig">GabRat sigma (px, 0 = auto)</label><input id="pgsig" type="number" min="0" max="10" step="0.5"></div></div>
+<p class="small">Prey colour and the main background come from the simulator above. Default acuities are approximate literature values; edit them to your species.</p>
+</div>
+<div>
+<div class="scenes"><figure><canvas id="pcH"></canvas><figcaption>Human view, full detail</figcaption></figure><figure><canvas id="pcP"></canvas><figcaption id="pcCap"></figcaption></figure></div>
+<div class="figs4"><div class="fig"><b id="pmS">–</b><span>ΔS after blur (JND)</span></div><div class="fig"><b id="pmL">–</b><span>ΔL after blur (JND)</span></div><div class="fig"><b id="pmP">–</b><span>PatternDiff</span></div><div class="fig"><b id="pmG">–</b><span>GabRat</span></div></div>
+<p class="small" id="pmNote"></p>
+<p class="small" id="pmCal" style="font-weight:600;color:var(--ink)"></p>
+<h3>How far away can it be seen?</h3><p id="sweepT" style="font-weight:600;margin:0"></p>
+<svg id="sweep" role="img" aria-label="Combined contrast against viewing distance"></svg>
+</div>
+</div>
+<h3 style="margin-top:18px">Every receiver at this distance</h3>
+<div class="scroll"><table id="patT" class="stack"></table></div>
+<div class="row"><button class="ghost" id="cpPat">Copy table as CSV</button><span class="small" id="cpPatMsg" aria-live="polite"></span></div>
+<h3 style="margin-top:22px">Evolve the pattern</h3>
+<p class="small" style="max-width:74ch">24 prey, each with a base colour, a marking colour, a pattern type, cover and marking size, are hunted by the predator chosen above at this distance. What counts as conspicuous is a modelling choice, so pick it:</p>
+<div class="row"><div style="flex:1 1 300px"><select id="pobj" aria-label="Selection objective"><option value="c">Colour contrast only (after blur)</option><option value="cp">Colour + pattern mismatch</option><option value="cpe">Colour + pattern mismatch, rewarding outline disruption</option></select></div>
+<button id="prun">Run 40 generations</button><button class="ghost" id="preset">New population</button><button class="ghost" id="toLibP">Use best in the lab</button></div>
+<p id="pstat" style="font-weight:600" aria-live="polite"></p>
+<canvas id="pgrid"></canvas>
+<p class="small">Tiles: each individual as the predator sees it at this distance, best hidden first.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><b>CamoTwin</b> v0.4<br>An open predator–prey vision model for terrestrial animals, by Ashirwad Tripathy.</div>
+<div><b>Cite as</b><br>Tripathy, A. (2026). CamoTwin: an open predator–prey vision model, version 0.4.</div>
+<div><b>Built on</b><br>pavo, VPOD, micaToolbox, AcuityView and the datasets listed under <a href="methods.html#data">Methods</a>. Released under GPL-3.0.</div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

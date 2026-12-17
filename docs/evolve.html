@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolve · CamoTwin</title>
+<meta name="claude:search" content="Camouflage evolution under one predator or a community.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" aria-label="CamoTwin home"><b>Camo<i>Twin</i></b><span>Predator Vision Model</span></a><nav class="nav" aria-label="Main"><a href="index.html">Overview</a><a href="simulator.html">Simulator</a><a href="compare.html">Compare</a><a href="patterns.html">Patterns</a><a href="evolve.html" aria-current="page">Evolve</a><a href="photo.html">Photo view</a><a href="eyes.html">Eyes</a><a href="spectra.html">Spectra</a><a href="methods.html">Methods</a></nav></div></header>
+<main>
+<div class="phead"><div class="wrap"><h1>Evolve</h1><p class="lede">Forty prey with random reflectance are hunted generation after generation. The more detectable are taken more often, and survivors reproduce with small mutations.</p></div></div>
+<section><div class="wrap"><div class="panel" style="margin-bottom:var(--s3)"><div class="ectl" style="max-width:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<div><label for="pred">Predator</label><select id="pred"></select></div>
+<div><label for="prey">Prey</label><select id="prey"></select></div>
+<div><label for="bg">Background</label><select id="bg"></select></div>
+<div><label for="ill">Light</label><select id="ill"></select></div></div></div>
+<div class="wrap">
+<p style="max-width:72ch">Forty prey start with random reflectance. Each generation, half are eaten, the more detectable more often. Survivors breed with small mutations in hue, spectral breadth, brightness, UV and a leaf-like far-red edge. Under a community, detectability is averaged over every receiver in the chosen group, so prey must hide from all of them at once.</p>
+<div class="ectl">
+<div><label for="sel">Selection by</label><select id="sel"><option value="one">The predator chosen above</option><option value="birds">Birds</option><option value="inv">Invertebrates</option><option value="reptiles">Reptiles</option><option value="mam">Mammals</option><option value="all">Whole comparison set</option></select></div>
+<div><label for="seed">Random seed</label><input id="seed" type="number" value="42"></div>
+<div><label for="gens">Generations</label><input id="gens" type="number" value="120" min="10" max="500"></div>
+</div>
+<div class="row"><button id="run">Run</button><button class="ghost" id="reset">New population</button><button class="ghost" id="cpEvo">Copy run as CSV</button><button class="ghost" id="toLib">Save best prey to library</button></div>
+<p id="evoStat" aria-live="polite"></p>
+<div class="evo">
+<div><div id="pop"></div><p class="small">Each tile: an individual in the chosen predator's false colour on the background, most cryptic first.</p></div>
+<div><svg id="evoChart" role="img" aria-label="Detectability over generations"></svg><p class="small">Purple: population mean. Green: best individual. Same seed, same run.</p><p class="small" id="evoEnd"></p></div>
+</div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><b>CamoTwin</b> v0.4<br>An open predator–prey vision model for terrestrial animals, by Ashirwad Tripathy.</div>
+<div><b>Cite as</b><br>Tripathy, A. (2026). CamoTwin: an open predator–prey vision model, version 0.4.</div>
+<div><b>Built on</b><br>pavo, VPOD, micaToolbox, AcuityView and the datasets listed under <a href="methods.html#data">Methods</a>. Released under GPL-3.0.</div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use CamoTwin, please cite it as below, together with pavo and VPOD."
+title: "CamoTwin: an open predator–prey vision model for terrestrial animals"
+type: software
+version: 1.0.0
+license: GPL-3.0-or-later
+authors:
+  - family-names: Tripathy
+    given-names: Ashirwad
+    affiliation: "Forest Research Institute, Dehradun, India"
+keywords: [animal vision, camouflage, receptor noise limited model, predator-prey, colour]
+date-released: "2026-12-17"
+repository-code: "https://github.com/ashirwadresearch101-spec/CamoTwin"
+url: "https://ashirwadresearch101-spec.github.io/CamoTwin/"

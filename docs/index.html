@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CamoTwin</title>
+<meta name="claude:search" content="CamoTwin home page: an open browser tool that models how predators with different eyes see prey against natural backgrounds, using measured photoreceptor curves, reflectance spectra and visual acuity, validated against pavo and micaToolbox. Links to the simulator, comparison, pattern, evolution, photo, eye and spectra tools.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" aria-label="CamoTwin home"><b>Camo<i>Twin</i></b><span>Predator Vision Model</span></a><nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="simulator.html">Simulator</a><a href="compare.html">Compare</a><a href="patterns.html">Patterns</a><a href="evolve.html">Evolve</a><a href="photo.html">Photo view</a><a href="eyes.html">Eyes</a><a href="spectra.html">Spectra</a><a href="methods.html">Methods</a></nav></div></header>
+<main>
+
+<div class="hero"><div class="wrap">
+<h1>See prey through a predator's eyes</h1>
+<p class="lede">CamoTwin is an open, browser-based model of colour, brightness, pattern and acuity for terrestrial predator–prey interactions. It runs on measured photoreceptor curves, visual pigments from about 1,500 species and nearly 900 measured reflectance spectra. Its methods are checked against pavo and micaToolbox and tied to real search times.</p>
+<div class="stats" id="stats"><div><b>…</b><span>loading data</span></div></div>
+<div class="badge"><i></i><span id="valid">Checking the model against pavo…</span></div>
+</div></div>
+<section><div class="wrap">
+<h2>Tools</h2><p class="lede" style="margin-bottom:var(--s3)">Each tool works on the same predator, prey and background, so a choice made in one carries to the next.</p>
+<div class="tools">
+<a class="tool" href="simulator.html"><h3>Simulator</h3><p>Colour and brightness contrast of one prey against one background, for one predator, with uncertainty.</p><span class="go">Open</span></a>
+<a class="tool" href="compare.html"><h3>Compare</h3><p>Which predators see this prey, where it could hide, and a prey-by-predator detectability atlas.</p><span class="go">Open</span></a>
+<a class="tool" href="patterns.html"><h3>Patterns</h3><p>Spots, stripes and disruptive marks viewed through each predator's acuity, with PatternDiff, GabRat and detection distance.</p><span class="go">Open</span></a>
+<a class="tool" href="evolve.html"><h3>Evolve</h3><p>Let predation by one predator or a community shape prey colour over generations. Seeded and repeatable.</p><span class="go">Open</span></a>
+<a class="tool" href="photo.html"><h3>Photo view</h3><p>Load any photo and see how much detail each predator resolves at a given distance.</p><span class="go">Open</span></a>
+<a class="tool" href="eyes.html"><h3>Eyes</h3><p>The receiver registry, and an eye for any of about 1,500 species from VPOD, with measured acuity where it exists.</p><span class="go">Open</span></a>
+<a class="tool" href="spectra.html"><h3>Spectra</h3><p>The measured reflectance library, and a place to add your own spectrometer files.</p><span class="go">Open</span></a>
+<a class="tool" href="methods.html"><h3>Methods</h3><p>Equations, validation results, data sources, known limits and how to cite.</p><span class="go">Open</span></a>
+</div></div></section>
+<section class="tinted"><div class="wrap">
+<h2>How the model works</h2>
+<div class="steps3" style="margin-top:var(--s3)">
+<div><h3>1. Light reaches the eye</h3><p class="small">Reflectance × illuminant × receptor sensitivity gives each receptor's photon catch, from 300 to 700 nm at 1 nm.</p></div>
+<div><h3>2. Noise sets the limit</h3><p class="small">The receptor noise limited model turns catch differences into just-noticeable differences for colour and brightness.</p></div>
+<div><h3>3. Acuity blurs pattern</h3><p class="small">The scene is blurred to the predator's acuity at the viewing distance before pattern and outline are measured.</p></div>
+<div><h3>4. Behaviour anchors it</h3><p class="small">Edge disruption is calibrated against 3,819 human search trials, the dataset in which GabRat was first validated.</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<div><b>CamoTwin</b> v0.4<br>An open predator–prey vision model for terrestrial animals, by Ashirwad Tripathy.</div>
+<div><b>Cite as</b><br>Tripathy, A. (2026). CamoTwin: an open predator–prey vision model, version 0.4.</div>
+<div><b>Built on</b><br>pavo, VPOD, micaToolbox, AcuityView and the datasets listed under <a href="methods.html#data">Methods</a>. Released under GPL-3.0.</div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

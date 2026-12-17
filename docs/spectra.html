@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectra · CamoTwin</title>
+<meta name="claude:search" content="Measured reflectance library and your own spectra.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" aria-label="CamoTwin home"><b>Camo<i>Twin</i></b><span>Predator Vision Model</span></a><nav class="nav" aria-label="Main"><a href="index.html">Overview</a><a href="simulator.html">Simulator</a><a href="compare.html">Compare</a><a href="patterns.html">Patterns</a><a href="evolve.html">Evolve</a><a href="photo.html">Photo view</a><a href="eyes.html">Eyes</a><a href="spectra.html" aria-current="page">Spectra</a><a href="methods.html">Methods</a></nav></div></header>
+<main>
+<div class="phead"><div class="wrap"><h1>Spectra</h1><p class="lede">Reflectance spectra from published datasets, resampled to 1 nm from 300 to 700 nm, with the number of specimens averaged shown in each name.</p></div></div>
+<section><div class="wrap"><h2>What is in the library</h2><ul id="libCounts" class="prose"></ul><p class="small">Groups also appear in every prey and background menu. Australian backgrounds and flowers come from Dorin et al.; crab spiders are species means from Gawryszewski et al.; butterflies are patch means.</p></div></section><section class="tinted"><div class="wrap"><h2>Bring your own spectra</h2>
+<div class="wrap">
+<p style="max-width:72ch">Load spectrometer exports or FReD downloads. The first column is wavelength in nm; every other column is one spectrum, named by its header. Reflectance can be 0–1 or percent. Spectra are interpolated to 1 nm from 300 to 700 nm and join every prey and background menu.</p>
+<div class="row"><input type="file" id="file" accept=".csv,.tsv,.txt" multiple style="max-width:420px"></div>
+<details><summary class="small" style="min-height:44px;display:flex;align-items:center;cursor:pointer">Or paste a table</summary>
+<textarea id="csv" style="min-height:110px;font-family:ui-monospace,monospace;font-size:14px" placeholder="wl,my_spider,my_leaf&#10;300,0.04,0.03&#10;400,0.06,0.05&#10;500,0.20,0.10&#10;600,0.45,0.08&#10;700,0.50,0.40"></textarea>
+<div class="row"><button class="ghost" id="paste">Add to library</button></div></details>
+<p class="small" id="libMsg" aria-live="polite"></p>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><b>CamoTwin</b> v0.4<br>An open predator–prey vision model for terrestrial animals, by Ashirwad Tripathy.</div>
+<div><b>Cite as</b><br>Tripathy, A. (2026). CamoTwin: an open predator–prey vision model, version 0.4.</div>
+<div><b>Built on</b><br>pavo, VPOD, micaToolbox, AcuityView and the datasets listed under <a href="methods.html#data">Methods</a>. Released under GPL-3.0.</div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

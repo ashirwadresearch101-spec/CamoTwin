@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyes · CamoTwin</title>
+<meta name="claude:search" content="Receiver registry and an eye for any VPOD species.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" aria-label="CamoTwin home"><b>Camo<i>Twin</i></b><span>Predator Vision Model</span></a><nav class="nav" aria-label="Main"><a href="index.html">Overview</a><a href="simulator.html">Simulator</a><a href="compare.html">Compare</a><a href="patterns.html">Patterns</a><a href="evolve.html">Evolve</a><a href="photo.html">Photo view</a><a href="eyes.html" aria-current="page">Eyes</a><a href="spectra.html">Spectra</a><a href="methods.html">Methods</a></nav></div></header>
+<main>
+<div class="phead"><div class="wrap"><h1>Eyes</h1><p class="lede">Measured receiver curves from pavo, template eyes built from visual pigments, measured bird ocular media, and acuity from published measurements where they exist.</p></div></div>
+<section><div class="wrap"><h2>Receivers in the comparison set</h2>
+<p class="small">Measured curves come from pavo's built-in visual systems, which already include oil droplets and ocular media for birds. VPOD eyes use Govardovskii templates at the listed λmax with equal receptor abundance unless stated, so treat them as first approximations.</p>
+<div class="scroll"><table id="regT" class="stack"></table></div>
+</div></section><section class="tinted" id="build"><div class="wrap"><h2>Give any species an eye</h2>
+<p style="max-width:72ch">Search VPOD v1.3 (1,486 species with measured or expressed visual pigments, ancestral reconstructions removed). Pick the pigments that serve colour vision, then use the species as the predator or add it to every comparison, atlas and evolution run.</p>
+<div class="row"><div style="flex:1 1 280px"><label class="small" for="q">Species or genus</label><input id="q" placeholder="e.g. Camponotus, Myrmecia, Phidippus, Anolis"></div>
+<label class="chk"><input type="checkbox" id="multi" checked> Two or more pigments</label><label class="chk"><input type="checkbox" id="terr" checked> Hide fish and aquatic classes</label></div>
+<div id="hits"></div>
+<div id="eyeCard" hidden></div>
+<p class="small" id="added"></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><b>CamoTwin</b> v0.4<br>An open predator–prey vision model for terrestrial animals, by Ashirwad Tripathy.</div>
+<div><b>Cite as</b><br>Tripathy, A. (2026). CamoTwin: an open predator–prey vision model, version 0.4.</div>
+<div><b>Built on</b><br>pavo, VPOD, micaToolbox, AcuityView and the datasets listed under <a href="methods.html#data">Methods</a>. Released under GPL-3.0.</div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
