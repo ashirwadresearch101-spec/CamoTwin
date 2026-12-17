@@ -35,7 +35,7 @@ def page(slug,title,desc,body,head=None,search=''):
 </main>
 <footer><div class="wrap">
 <div><b>CamoTwin</b> v0.4<br>An open predator–prey vision model for terrestrial animals, by Ashirwad Tripathy.</div>
-<div><b>Cite as</b><br>Tripathy, A. (2026). CamoTwin: an open predator–prey vision model, version 0.4.</div>
+<div><b>Cite as</b><br>Tripathy, A. (2026). CamoTwin: an open predator–prey vision model (version 1.0.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25337244">doi:10.5281/zenodo.25337244</a></div>
 <div><b>Built on</b><br>pavo, VPOD, micaToolbox, AcuityView and the datasets listed under <a href="methods.html#data">Methods</a>. Released under GPL-3.0.</div>
 </div></footer>
 <script src="app.js"></script>

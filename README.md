@@ -1,5 +1,7 @@
 # CamoTwin
 
+[![DOI](https://zenodo.org/badge/github/1500906671.svg)](https://doi.org/10.5281/zenodo.25337244)
+
 **Use it online:** https://ashirwadresearch101-spec.github.io/CamoTwin/  
 **Source code:** https://github.com/ashirwadresearch101-spec/CamoTwin
 
@@ -58,3 +60,9 @@ GPL-3.0, to match the licences of the bundled data.
 - LICENSE now holds the full GPL-3.0 text.
 
 - New look: dark slate header, white pages, one blue accent; Source Serif 4 and Source Sans 3 bundled with the site (SIL Open Font Licence), so text looks the same on every device.
+
+## How to cite
+
+Tripathy, A. (2026). CamoTwin: an open predator–prey vision model (version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25337244
+
+Please also cite pavo (Maia et al. 2019) and VPOD, whose data CamoTwin uses.

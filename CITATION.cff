@@ -3,6 +3,14 @@ message: "If you use CamoTwin, please cite it as below, together with pavo and V
 title: "CamoTwin: an open predator–prey vision model for terrestrial animals"
 type: software
 version: 1.0.0
+doi: 10.5281/zenodo.25337244
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25337244
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.25337245
+    description: "Version 1.0.0"
 license: GPL-3.0-or-later
 authors:
   - family-names: Tripathy
